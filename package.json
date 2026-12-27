@@ -1,0 +1,29 @@
+{
+  "name": "ndr-rescue",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "tenant": "tsx src/cli/tenant.ts",
+    "sync": "tsx src/cli/sync.ts",
+    "start": "tsx src/server.ts",
+    "demo": "tsx src/mock/demo.ts",
+    "eval": "tsx src/eval/run.ts",
+    "test": "tsx --test --test-timeout=30000 --test-force-exit test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "tsx": "^4.23.16"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "@types/pg": "^8.23.1",
+    "typescript": "^7.1.2"
+  }
+}

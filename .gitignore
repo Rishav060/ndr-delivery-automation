@@ -1,0 +1,23 @@
+# pilot data contains names, phones and addresses - never commit
+data/
+*.jsonl
+*.zip
+# secrets and local output
+.env
+.env.*
+!.env.example
+probe_output*.txt
+*.db
+*.log
+node_modules/
+dist/
+.pgdata/
+
+# Local backups - do not commit
+*-backup-before-v*/
+*-backup/
+*.backup
+package-before-v*.json
+package-lock-before-v*.json
+
+scripts/probe.py

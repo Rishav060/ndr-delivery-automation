@@ -1,0 +1,13 @@
+# Mock demo only: synthetic data, no TMS key. Set CONSOLE_PASSWORD in the dashboard when asked.
+services:
+  - type: web
+    name: ndr-rescue-demo
+    runtime: docker
+    plan: free
+    dockerCommand: npm run demo
+    healthCheckPath: /healthz
+    envVars:
+      - key: CONSOLE_PASSWORD
+        sync: false
+      - key: REMINDER_MINUTES
+        value: "1440"

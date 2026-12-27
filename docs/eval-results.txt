@@ -1,0 +1,36 @@
+
+## GOLD (supplied, templated)
+ALL                      300/300
+lang:en                  94/94
+action:address_update    55/55
+lang:hinglish            88/88
+action:reattempt         97/97
+lang:hi                  69/69
+action:no_reply          21/21
+action:rto               26/26
+action:opt_out           15/15
+action:close_politely    20/20
+action:prepaid           31/31
+action:redirect          18/18
+lang:ta                  49/49
+action:no_promise        17/17
+writes made when none was expected: 0
+
+## STRESS (written by us, synthetic)
+ALL                      19/20
+lang:en                  12/12
+action:reattempt         7/8
+lang:hinglish            4/5
+action:declined          1/1
+action:rto               2/2
+action:prepaid           1/1
+action:opt_out           3/3
+lang:hi                  1/1
+lang:ta                  2/2
+action:address_update    1/1
+action:not_confirmed     1/1
+action:unclear           1/1
+action:no_promise        1/1
+action:handoff           1/1
+writes made when none was expected: 0
+S19 expected=reattempt got=not_confirmed wrong=action

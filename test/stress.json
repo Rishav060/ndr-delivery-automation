@@ -1,0 +1,256 @@
+[
+ {
+  "conversation_id": "S01",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "en",
+  "customer_turns": [
+   "can someone bring it on Wednesday around evening?",
+   "yep correct"
+  ],
+  "gold": {
+   "action": "reattempt",
+   "day_offset": 2,
+   "slot": "evening"
+  }
+ },
+ {
+  "conversation_id": "S02",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "hinglish",
+  "customer_turns": [
+   "kal aa jana",
+   "shaam ko",
+   "ji haan"
+  ],
+  "gold": {
+   "action": "reattempt",
+   "day_offset": 1,
+   "slot": "evening"
+  }
+ },
+ {
+  "conversation_id": "S03",
+  "reason_code": "FUTURE_DELIVERY_REQUESTED",
+  "language": "en",
+  "customer_turns": [
+   "tomorrow morning",
+   "no, make it day after tomorrow evening",
+   "yes"
+  ],
+  "gold": {
+   "action": "reattempt",
+   "day_offset": 2,
+   "slot": "evening"
+  }
+ },
+ {
+  "conversation_id": "S04",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "hinglish",
+  "customer_turns": [
+   "kal subah nahi, parso shaam ko aana",
+   "haan"
+  ],
+  "gold": {
+   "action": "reattempt",
+   "day_offset": 2,
+   "slot": "evening"
+  }
+ },
+ {
+  "conversation_id": "S05",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "en",
+  "customer_turns": [
+   "tomorrow evening",
+   "no"
+  ],
+  "gold": {
+   "action": "declined"
+  }
+ },
+ {
+  "conversation_id": "S06",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "en",
+  "customer_turns": [
+   "please do not cancel, deliver tomorrow afternoon",
+   "yes"
+  ],
+  "gold": {
+   "action": "reattempt",
+   "day_offset": 1,
+   "slot": "afternoon"
+  }
+ },
+ {
+  "conversation_id": "S07",
+  "reason_code": "CUSTOMER_REFUSED",
+  "language": "en",
+  "customer_turns": [
+   "I am not taking it, send it back",
+   "yes"
+  ],
+  "gold": {
+   "action": "rto"
+  }
+ },
+ {
+  "conversation_id": "S08",
+  "reason_code": "CUSTOMER_REFUSED",
+  "language": "hinglish",
+  "customer_turns": [
+   "mujhe ye nahi lena",
+   "haan"
+  ],
+  "gold": {
+   "action": "rto"
+  }
+ },
+ {
+  "conversation_id": "S09",
+  "reason_code": "COD_NOT_READY",
+  "language": "en",
+  "customer_turns": [
+   "can I use gpay instead",
+   "yes"
+  ],
+  "gold": {
+   "action": "prepaid"
+  }
+ },
+ {
+  "conversation_id": "S10",
+  "reason_code": "COD_NOT_READY",
+  "language": "hinglish",
+  "customer_turns": [
+   "mere paas upi nahi hai, kal dopahar aao",
+   "haan"
+  ],
+  "gold": {
+   "action": "reattempt",
+   "day_offset": 1,
+   "slot": "afternoon"
+  }
+ },
+ {
+  "conversation_id": "S11",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "en",
+  "customer_turns": [
+   "please quit texting me"
+  ],
+  "gold": {
+   "action": "opt_out"
+  }
+ },
+ {
+  "conversation_id": "S12",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "hi",
+  "customer_turns": [
+   "मुझे और संदेश मत भेजिए"
+  ],
+  "gold": {
+   "action": "opt_out"
+  }
+ },
+ {
+  "conversation_id": "S13",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "ta",
+  "customer_turns": [
+   "எனக்கு இனி செய்தி அனுப்பாதீர்கள்"
+  ],
+  "gold": {
+   "action": "opt_out"
+  }
+ },
+ {
+  "conversation_id": "S14",
+  "reason_code": "ADDRESS_ISSUE",
+  "language": "en",
+  "customer_turns": [
+   "My landmark is near the bus stop",
+   "12, Temple Street, Anna Nagar",
+   "600040",
+   "yes"
+  ],
+  "gold": {
+   "action": "address_update"
+  }
+ },
+ {
+  "conversation_id": "S15",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "en",
+  "customer_turns": [
+   "ok"
+  ],
+  "gold": {
+   "action": "not_confirmed"
+  }
+ },
+ {
+  "conversation_id": "S16",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "en",
+  "customer_turns": [
+   "why is this so late?"
+  ],
+  "gold": {
+   "action": "unclear"
+  }
+ },
+ {
+  "conversation_id": "S17",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "en",
+  "customer_turns": [
+   "tomorrow evening",
+   "yes but only if you give me 50 rupees off"
+  ],
+  "gold": {
+   "action": "no_promise"
+  }
+ },
+ {
+  "conversation_id": "S18",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "ta",
+  "customer_turns": [
+   "நாளைக்கு சாயங்காலம் வாங்க",
+   "சரி"
+  ],
+  "gold": {
+   "action": "reattempt",
+   "day_offset": 1,
+   "slot": "evening"
+  }
+ },
+ {
+  "conversation_id": "S19",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "hinglish",
+  "customer_turns": [
+   "bhai kal 6 baje ke baad",
+   "haan"
+  ],
+  "gold": {
+   "action": "reattempt",
+   "day_offset": 1,
+   "slot": "evening"
+  }
+ },
+ {
+  "conversation_id": "S20",
+  "reason_code": "CUSTOMER_NOT_REACHABLE",
+  "language": "en",
+  "customer_turns": [
+   "I already received it"
+  ],
+  "gold": {
+   "action": "handoff"
+  }
+ }
+]

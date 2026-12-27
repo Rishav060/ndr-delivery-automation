@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NDR Rescue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="logo" aria-hidden="true">NR</span><span><strong>NDR Rescue</strong><small>Delivery operations</small></span></div>
+    <nav id="nav" aria-label="Main">
+      <a href="#/overview" data-view="overview">Overview</a>
+      <a href="#/queue" data-view="queue">Priority queue</a>
+      <a href="#/chat" data-view="chat">Customer chat</a>
+      <a href="#/desk" data-view="desk">Operations desk</a>
+      <a href="#/insights" data-view="insights">Root causes</a>
+    </nav>
+    <p class="side-note">WhatsApp is simulated in this build.</p>
+  </aside>
+  <div class="page">
+    <header class="topbar">
+      <h1 id="title">Overview</h1>
+      <span id="mode" class="mode" role="status">Checking mode…</span>
+    </header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
