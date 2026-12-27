@@ -1,5 +1,5 @@
 /** Postgres everywhere: PGlite (embedded, no install) locally, a Postgres server via DATABASE_URL when deployed. */
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 import pg from 'pg';
 import { PGlite } from '@electric-sql/pglite';
 
@@ -57,7 +57,9 @@ export async function openDb(databaseUrl = '', dataDir = '.pgdata'): Promise<Db>
   } else {
     // PGlite creates only the last folder, and data/ is not in git, so a fresh clone lacks the parent.
     if (!dataDir.includes('://')) mkdirSync(dataDir, { recursive: true });
-    const lite = await PGlite.create(dataDir);
+    // Creating a database from scratch needs more memory than a 512 MB host has; loading a snapshot does not.
+    const snapshot = dataDir === 'memory://' ? process.env.PGLITE_SNAPSHOT : undefined;
+    const lite = await PGlite.create(dataDir, snapshot ? { loadDataDir: new Blob([readFileSync(snapshot)]) } : {});
     db = {
       query: async (sql, params) => (await lite.query(sql, params as any[])).rows as any[],
       tx: (fn) => lite.transaction((t) => fn(async (sql, params) => (await t.query(sql, params as any[])).rows as any[])) as any,

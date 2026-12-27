@@ -4,7 +4,8 @@ services:
     name: ndr-rescue-demo
     runtime: docker
     plan: free
-    dockerCommand: npm run demo
+    # One process and a smaller WebAssembly compiler footprint, to fit in 512 MB.
+    dockerCommand: node --liftoff-only --import tsx src/mock/demo.ts
     healthCheckPath: /healthz
     envVars:
       - key: CONSOLE_PASSWORD
