@@ -11,6 +11,23 @@ flowchart LR
   OPS[Ops desk] <--> API[Console API] <--> DB
 ```
 
+## Data model
+```mermaid
+erDiagram
+  ndrs ||--o| conversations : has
+  ndrs ||--o{ timeline_events : logs
+  ndrs ||--o{ actions : writes
+  conversations ||--o{ messages : contains
+```
+| Table | Holds | Key rule |
+|---|---|---|
+| ndrs | one failed delivery: shipment, reason, attempt, customer details, TMS status | `ndr_id` is the primary key, so re-syncs do not duplicate |
+| conversations | state, status, language per NDR | one per NDR |
+| messages | customer, agent and desk messages | address-like text is flagged sensitive |
+| actions | every TMS write: intent, idempotency key, outcome | one live resolution per (AWB, attempt); one opt-out per AWB |
+| timeline_events | audit trail | one row per event |
+| optouts | hashed phone numbers that said STOP | never contacted again |
+
 ## Flow
 NDR received -> chat opened -> intent and details collected -> customer says yes -> intent saved -> one POST -> confirmed / rejected / uncertain -> timeline.
 
