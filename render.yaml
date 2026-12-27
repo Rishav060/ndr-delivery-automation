@@ -10,5 +10,7 @@ services:
     envVars:
       - key: CONSOLE_PASSWORD
         sync: false
+      - key: EVAL_HOOKS
+        value: "1"
       - key: REMINDER_MINUTES
         value: "1440"

@@ -17,7 +17,8 @@ export async function startServer(o: { baseUrl: string; apiKey: string; dataDir?
 
   const chats = new Conversations(db, tms);
   const autoStart = Number(process.env.AUTO_START ?? 100);
-  const app = createApp(db, tms, chats, { password: config.consolePassword, mock: o.mock, autoStart });
+  const evalTmsUrl = process.env.EVAL_HOOKS === '1' ? config.tmsBaseUrl : undefined;
+  const app = createApp(db, tms, chats, { password: config.consolePassword, mock: o.mock, autoStart, evalTmsUrl });
   const server = app.listen(config.port, config.host, () =>
     log('listening', { url: `http://${local ? 'localhost' : config.host}:${config.port}`, tms: o.mock ? 'MOCK' : 'sandbox' }));
 

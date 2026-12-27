@@ -10,7 +10,7 @@ const COLUMNS = ['ndr_id', 'awb', 'brand', 'reason_code', 'courier_remark', 'att
   'cod_amount', 'preferred_language', 'customer_name', 'phone', 'city', 'pincode', 'line1'] as const;
 const DATA = COLUMNS.slice(1);
 
-async function savePage(db: Db, records: NdrRecord[], status: string, result: SyncResult) {
+export async function savePage(db: Db, records: NdrRecord[], status: string, result: SyncResult) {
   const counts = { inserted: 0, updated: 0, unchanged: 0 };
   await db.tx(async (q) => { // row and timeline event are saved together, or not at all
     for (const r of records) {

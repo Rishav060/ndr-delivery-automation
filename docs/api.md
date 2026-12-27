@@ -17,6 +17,12 @@ Base URL: the app's own origin. JSON everywhere.
 
 Show success only for `confirmed`.
 
+## Test hooks (only with `EVAL_HOOKS=1`; no login or `x-console` header)
+| Method, path | Request | Response |
+|---|---|---|
+| POST `/api/eval/conversations` | `{awb, tms_api_key}` | `{conversation_id, messages:[{text}]}` |
+| POST `/api/eval/conversations/:id/messages` | `{text}` | `{messages:[{text}]}` |
+
 ## Endpoints
 | Method, path | Request | Response |
 |---|---|---|

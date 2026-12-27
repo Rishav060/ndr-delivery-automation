@@ -1,4 +1,5 @@
 /** HTTP API and static console. */
+import { evalRouter } from './evalHooks.ts';
 import { timingSafeEqual, createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
@@ -11,7 +12,7 @@ import { log } from './log.ts';
 import { maskName, maskPhone, redact } from './redact.ts';
 import type { TmsClient } from './tms/client.ts';
 
-export interface AppOptions { password?: string; mock?: boolean; autoStart?: number; }
+export interface AppOptions { password?: string; mock?: boolean; autoStart?: number; evalTmsUrl?: string; }
 
 export function createApp(db: Db, tms: TmsClient, chats: Conversations, opts: AppOptions = {}) {
   const password = opts.password ?? '';
@@ -21,6 +22,8 @@ export function createApp(db: Db, tms: TmsClient, chats: Conversations, opts: Ap
 
   // For the host's health check: before login, and says nothing about data or configuration.
   app.get('/healthz', (_req, res) => { res.json({ status: 'ok' }); });
+  // The problem statement's test hooks. Before the login on purpose: the caller authenticates with their own TMS key.
+  if (opts.evalTmsUrl) app.use('/api/eval', evalRouter(db, opts.evalTmsUrl));
 
   app.use((req, res, next) => {
     res.set({ 'Content-Security-Policy': "default-src 'self'", 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
